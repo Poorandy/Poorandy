@@ -1,223 +1,190 @@
 <svg width="840" height="210" viewBox="0 0 840 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Poorandy — Data platforms, distributed systems, and AI.</title>
-  <desc id="desc">Light-mode GitHub profile banner for Poorandy with a subtle animated workflow graph motif in soft violet and indigo tones.</desc>
+  <desc id="desc">Light-mode GitHub profile banner for Poorandy with a porcelain-emerald data mesh topology motif.</desc>
 
   <defs>
     <clipPath id="cardClip">
-      <rect x="0.5" y="0.5" width="839" height="209" rx="16" />
+      <rect x="0.5" y="0.5" width="839" height="209" rx="14" />
     </clipPath>
 
     <linearGradient id="bgGrad" x1="0" y1="0" x2="840" y2="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fcfcff" />
-      <stop offset="55%" stop-color="#f7f8fe" />
-      <stop offset="100%" stop-color="#f0f2fd" />
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
     </linearGradient>
 
-    <linearGradient id="topHighlight" x1="60" y1="0" x2="780" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0" />
-      <stop offset="35%" stop-color="#7c3aed" stop-opacity="0.22" />
-      <stop offset="65%" stop-color="#4f46e5" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    <linearGradient id="leftAccent" x1="0" y1="24" x2="0" y2="186" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0" />
+      <stop offset="30%" stop-color="#059669" stop-opacity="0.8" />
+      <stop offset="70%" stop-color="#0891b2" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#0891b2" stop-opacity="0" />
     </linearGradient>
 
-    <radialGradient id="auraViolet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(650 75) rotate(25) scale(230 140)">
-      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.14" />
-      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.05" />
-      <stop offset="100%" stop-color="#f7f8fe" stop-opacity="0" />
+    <radialGradient id="glowEmerald" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(655 105) scale(210 130)">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.11" />
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="auraCyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(540 175) rotate(-15) scale(190 110)">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.11" />
-      <stop offset="100%" stop-color="#f7f8fe" stop-opacity="0" />
-    </radialGradient>
+    <pattern id="meshGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#cbd5e1" stroke-width="0.75" stroke-opacity="0.6" />
+    </pattern>
 
-    <radialGradient id="gridMaskGrad" cx="635" cy="105" r="245" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.4" />
+    <radialGradient id="gridFade" cx="650" cy="105" r="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </radialGradient>
 
     <mask id="gridMask">
-      <rect x="0" y="0" width="840" height="210" fill="url(#gridMaskGrad)" />
+      <rect x="0" y="0" width="840" height="210" fill="url(#gridFade)" />
     </mask>
 
-    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="10" cy="10" r="1" fill="#94a3b8" fill-opacity="0.45" />
-    </pattern>
-
-    <linearGradient id="titleGrad" x1="44" y1="68" x2="255" y2="112" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1e1b4b" />
-      <stop offset="55%" stop-color="#3730a3" />
-      <stop offset="100%" stop-color="#7c3aed" />
+    <linearGradient id="nameGrad" x1="42" y1="68" x2="270" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="68%" stop-color="#065f46" />
+      <stop offset="100%" stop-color="#059669" />
     </linearGradient>
 
-    <linearGradient id="nodeRing" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7c3aed" />
-      <stop offset="100%" stop-color="#4f46e5" />
-    </linearGradient>
-
-    <linearGradient id="outRing" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4f46e5" />
-      <stop offset="100%" stop-color="#0284c7" />
-    </linearGradient>
-
-    <linearGradient id="pulseViolet" x1="520" y1="105" x2="780" y2="105" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7c3aed" />
-      <stop offset="55%" stop-color="#4f46e5" />
-      <stop offset="100%" stop-color="#0284c7" />
+    <linearGradient id="streamGrad" x1="510" y1="40" x2="790" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="55%" stop-color="#0891b2" />
+      <stop offset="100%" stop-color="#d97706" />
     </linearGradient>
   </defs>
 
   <style>
     .mono {
-      font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     .sans {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
     }
-    .cursor {
-      animation: blink 1.3s steps(2, start) infinite;
+    .pulse-ring {
+      animation: pulse 4.4s ease-in-out infinite;
     }
-    .halo {
-      animation: breathe 4.8s ease-in-out infinite;
+    .stream-a {
+      stroke-dasharray: 18 170;
+      animation: drift 5.2s linear infinite;
     }
-    .halo-delayed {
-      animation: breathe 4.8s ease-in-out 2.4s infinite;
+    .stream-b {
+      stroke-dasharray: 16 190;
+      animation: drift 6.4s linear 2.1s infinite;
     }
-    .flow-1 {
-      stroke-dasharray: 28 240;
-      animation: flow 5.4s linear infinite;
-    }
-    .flow-2 {
-      stroke-dasharray: 24 260;
-      animation: flow 6.6s linear 1.8s infinite;
-    }
-    .flow-3 {
-      stroke-dasharray: 26 250;
-      animation: flow 6.0s linear 3.4s infinite;
-    }
-    @keyframes blink {
-      0%, 49% { opacity: 0.85; }
-      50%, 100% { opacity: 0.15; }
-    }
-    @keyframes breathe {
+    @keyframes pulse {
       0%, 100% { opacity: 0.25; }
-      50% { opacity: 0.6; }
+      50% { opacity: 0.65; }
     }
-    @keyframes flow {
-      from { stroke-dashoffset: 268; }
+    @keyframes drift {
+      from { stroke-dashoffset: 196; }
       to { stroke-dashoffset: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .cursor, .halo, .halo-delayed, .flow-1, .flow-2, .flow-3 {
-        animation: none;
-      }
+      .pulse-ring, .stream-a, .stream-b { animation: none; }
     }
   </style>
 
-  <!-- Card background & ambient lighting -->
+  <!-- Background -->
   <g clip-path="url(#cardClip)">
     <rect x="0" y="0" width="840" height="210" fill="url(#bgGrad)" />
-    <rect x="0" y="0" width="840" height="210" fill="url(#dotGrid)" mask="url(#gridMask)" />
-    <rect x="0" y="0" width="840" height="210" fill="url(#auraViolet)" />
-    <rect x="0" y="0" width="840" height="210" fill="url(#auraCyan)" />
-    <rect x="60" y="1" width="720" height="1" fill="url(#topHighlight)" />
+    <rect x="0" y="0" width="840" height="210" fill="url(#meshGrid)" mask="url(#gridMask)" />
+    <rect x="0" y="0" width="840" height="210" fill="url(#glowEmerald)" />
+    <rect x="0" y="24" width="2.5" height="162" rx="1.25" fill="url(#leftAccent)" />
   </g>
 
-  <!-- Outer hairline border -->
-  <rect x="0.5" y="0.5" width="839" height="209" rx="16" stroke="#dfe3f0" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="839" height="209" rx="14" stroke="#e2e8f0" stroke-width="1" />
 
-  <!-- Left column: Identity -->
-  <g>
-    <!-- Eyebrow terminal path -->
-    <circle cx="49" cy="44" r="3.5" fill="#7c3aed" />
-    <circle cx="49" cy="44" r="7" fill="#7c3aed" fill-opacity="0.16" class="halo" />
-    <text x="63" y="48.5" class="mono" font-size="13" font-weight="500" fill="#64748b" letter-spacing="0.4">~/Poorandy</text>
-    <rect x="151" y="37.5" width="6.5" height="13" rx="1.5" fill="#7c3aed" class="cursor" />
+  <!-- Left: Identity -->
+  <g transform="translate(42, 0)">
+    <g transform="translate(0, 34)">
+      <circle cx="5" cy="9" r="3" fill="#059669" />
+      <circle cx="5" cy="9" r="6.5" fill="#059669" fill-opacity="0.18" class="pulse-ring" />
+      <text x="17" y="13" class="mono" font-size="12" font-weight="500" fill="#64748b" letter-spacing="0.5">HANGZHOU · SYSTEMS &amp; AI</text>
+    </g>
 
-    <!-- Display Name -->
-    <text x="44" y="102" class="sans" font-size="44" font-weight="700" fill="url(#titleGrad)" letter-spacing="-0.8">Poorandy</text>
+    <text x="0" y="101" class="sans" font-size="44" font-weight="700" fill="url(#nameGrad)" letter-spacing="-1">Poorandy</text>
+    <text x="1" y="130" class="sans" font-size="15" font-weight="400" fill="#475569">Data platforms, distributed systems, and AI.</text>
 
-    <!-- Tagline -->
-    <text x="45" y="131" class="sans" font-size="15.5" font-weight="400" fill="#475569" letter-spacing="0.1">Data platforms, distributed systems, and AI.</text>
+    <!-- Crisp technical chips -->
+    <g transform="translate(0, 152)">
+      <rect x="0" y="0" width="88" height="24" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <text x="12" y="16" class="mono" font-size="11" font-weight="500" fill="#059669">Data Mesh</text>
 
-    <!-- Subtle identity capsules -->
-    <g transform="translate(44, 152)">
-      <rect x="0" y="0" width="94" height="25" rx="12.5" fill="#ffffff" fill-opacity="0.88" stroke="#dce1f2" stroke-width="1" />
-      <circle cx="14" cy="12.5" r="3" fill="#7c3aed" />
-      <text x="24" y="16.5" class="sans" font-size="11.5" font-weight="500" fill="#334155">Data Mesh</text>
+      <rect x="96" y="0" width="142" height="24" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <text x="108" y="16" class="mono" font-size="11" font-weight="500" fill="#334155">Go · Python · Rust</text>
 
-      <rect x="102" y="0" width="134" height="25" rx="12.5" fill="#ffffff" fill-opacity="0.88" stroke="#dce1f2" stroke-width="1" />
-      <circle cx="116" cy="12.5" r="3" fill="#4f46e5" />
-      <text x="126" y="16.5" class="sans" font-size="11.5" font-weight="500" fill="#334155">Go · Python · Rust</text>
-
-      <rect x="244" y="0" width="90" height="25" rx="12.5" fill="#ffffff" fill-opacity="0.88" stroke="#dce1f2" stroke-width="1" />
-      <circle cx="258" cy="12.5" r="3" fill="#0284c7" />
-      <text x="268" y="16.5" class="sans" font-size="11.5" font-weight="500" fill="#334155">Hangzhou</text>
+      <rect x="246" y="0" width="90" height="24" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <text x="258" y="16" class="mono" font-size="11" font-weight="500" fill="#0891b2">DDD · CQRS</text>
     </g>
   </g>
 
-  <!-- Right column: Minimalist mesh-DAG constellation -->
+  <!-- Right: Distributed Hex-Mesh Topology -->
   <g>
-    <circle cx="508" cy="46" r="1.4" fill="#7c3aed" fill-opacity="0.38" />
-    <circle cx="678" cy="34" r="1.2" fill="#4f46e5" fill-opacity="0.35" />
-    <circle cx="792" cy="54" r="1.4" fill="#0284c7" fill-opacity="0.35" />
-    <circle cx="566" cy="176" r="1.2" fill="#4f46e5" fill-opacity="0.3" />
-    <circle cx="744" cy="174" r="1.4" fill="#7c3aed" fill-opacity="0.35" />
-
-    <!-- Static base graph edges -->
-    <g stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round" fill="none">
-      <path d="M 552 97 C 584 86, 592 56, 619 56" />
-      <path d="M 554 105 C 584 105, 600 105, 629 105" />
-      <path d="M 552 113 C 584 124, 592 154, 619 154" />
-      <path d="M 643 56 C 674 56, 684 74, 710 78" />
-      <path d="M 651 103 C 678 100, 686 84, 710 81" />
-      <path d="M 651 108 C 694 114, 722 117, 756 117" />
-      <path d="M 643 154 C 694 154, 728 134, 758 123" />
-      <path d="M 733 83 C 749 89, 757 99, 765 105" />
+    <!-- Mesh edges -->
+    <g stroke="#cbd5e1" stroke-width="1.35" stroke-linecap="round" fill="none">
+      <line x1="654" y1="105" x2="574" y2="62" />
+      <line x1="654" y1="105" x2="736" y2="62" />
+      <line x1="654" y1="105" x2="764" y2="112" />
+      <line x1="654" y1="105" x2="726" y2="160" />
+      <line x1="654" y1="105" x2="584" y2="156" />
+      <line x1="654" y1="105" x2="544" y2="110" />
+      <line x1="574" y1="62" x2="656" y2="42" />
+      <line x1="656" y1="42" x2="736" y2="62" />
+      <line x1="736" y1="62" x2="764" y2="112" />
+      <line x1="764" y1="112" x2="726" y2="160" />
+      <line x1="584" y1="156" x2="726" y2="160" />
+      <line x1="544" y1="110" x2="574" y2="62" />
+      <line x1="544" y1="110" x2="584" y2="156" />
     </g>
 
-    <!-- Animated flowing signal pulses -->
-    <g stroke="url(#pulseViolet)" stroke-width="1.8" stroke-linecap="round" fill="none">
-      <path class="flow-1" d="M 552 97 C 584 86, 592 56, 619 56 M 643 56 C 674 56, 684 74, 710 78 M 733 83 C 749 89, 757 99, 765 105" />
-      <path class="flow-2" d="M 554 105 C 584 105, 600 105, 629 105 M 651 108 C 694 114, 722 117, 756 117" />
-      <path class="flow-3" d="M 552 113 C 584 124, 592 154, 619 154 M 643 154 C 694 154, 728 134, 758 123" />
+    <!-- Animated data streams across mesh -->
+    <g stroke="url(#streamGrad)" stroke-width="1.8" stroke-linecap="round" fill="none">
+      <path class="stream-a" d="M 544 110 L 654 105 L 736 62 L 764 112" />
+      <path class="stream-b" d="M 574 62 L 654 105 L 726 160 L 584 156" />
     </g>
 
-    <!-- Origin Node -->
-    <g transform="translate(534, 105)">
-      <circle cx="0" cy="0" r="27" stroke="#7c3aed" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 4" class="halo" />
-      <circle cx="0" cy="0" r="20" fill="#ffffff" stroke="url(#nodeRing)" stroke-width="1.6" />
-      <text x="0" y="6.5" text-anchor="middle" class="sans" font-size="18" font-weight="600" fill="#6d28d9">λ</text>
+    <!-- Satellite domain nodes -->
+    <g transform="translate(574, 62)">
+      <polygon points="0,-12 10.4,-6 10.4,6 0,12 -10.4,6 -10.4,-6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+      <circle cx="0" cy="0" r="3" fill="#059669" />
     </g>
 
-    <!-- Intermediate Nodes -->
-    <g transform="translate(631, 56)">
-      <circle cx="0" cy="0" r="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
-      <circle cx="0" cy="0" r="4" fill="#4f46e5" />
+    <g transform="translate(656, 42)">
+      <polygon points="0,-10 8.7,-5 8.7,5 0,10 -8.7,5 -8.7,-5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      <circle cx="0" cy="0" r="2.5" fill="#0891b2" />
     </g>
 
-    <g transform="translate(640, 105)">
-      <circle cx="0" cy="0" r="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
-      <circle cx="0" cy="0" r="3.8" fill="#7c3aed" />
+    <g transform="translate(736, 62)">
+      <polygon points="0,-12 10.4,-6 10.4,6 0,12 -10.4,6 -10.4,-6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+      <circle cx="0" cy="0" r="3" fill="#0891b2" />
     </g>
 
-    <g transform="translate(631, 154)">
-      <circle cx="0" cy="0" r="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
-      <circle cx="0" cy="0" r="4" fill="#0284c7" />
+    <g transform="translate(764, 112)">
+      <polygon points="0,-11 9.5,-5.5 9.5,5.5 0,11 -9.5,5.5 -9.5,-5.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      <circle cx="0" cy="0" r="2.8" fill="#d97706" />
     </g>
 
-    <!-- Merge Node -->
-    <g transform="translate(722, 80)">
-      <circle cx="0" cy="0" r="11.5" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.3" />
-      <rect x="-3.2" y="-3.2" width="6.4" height="6.4" rx="1.2" transform="rotate(45)" fill="#7c3aed" />
+    <g transform="translate(726, 160)">
+      <polygon points="0,-12 10.4,-6 10.4,6 0,12 -10.4,6 -10.4,-6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+      <circle cx="0" cy="0" r="3" fill="#059669" />
     </g>
 
-    <!-- Output Node -->
-    <g transform="translate(774, 117)">
-      <circle cx="0" cy="0" r="24" stroke="#0284c7" stroke-width="1" stroke-opacity="0.26" class="halo-delayed" />
-      <circle cx="0" cy="0" r="17.5" fill="#ffffff" stroke="url(#outRing)" stroke-width="1.6" />
-      <path d="M 0 -7.5 C 1 -2.2, 2.2 -1, 7.5 0 C 2.2 1, 1 2.2, 0 7.5 C -1 2.2, -2.2 1, -7.5 0 C -2.2 -1, -1 -2.2, 0 -7.5 Z" fill="#0284c7" />
+    <g transform="translate(584, 156)">
+      <polygon points="0,-11 9.5,-5.5 9.5,5.5 0,11 -9.5,5.5 -9.5,-5.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      <circle cx="0" cy="0" r="2.8" fill="#0891b2" />
+    </g>
+
+    <g transform="translate(544, 110)">
+      <polygon points="0,-10 8.7,-5 8.7,5 0,10 -8.7,5 -8.7,-5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      <circle cx="0" cy="0" r="2.5" fill="#d97706" />
+    </g>
+
+    <!-- Central Mesh Hub -->
+    <g transform="translate(654, 105)">
+      <polygon points="0,-29 25,-14.5 25,14.5 0,29 -25,14.5 -25,-14.5" fill="none" stroke="#059669" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 3" class="pulse-ring" />
+      <polygon points="0,-21 18.2,-10.5 18.2,10.5 0,21 -18.2,10.5 -18.2,-10.5" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+      <polygon points="0,-8 7,-4 7,4 0,8 -7,4 -7,-4" fill="#10b981" fill-opacity="0.16" stroke="#0891b2" stroke-width="1.2" />
+      <circle cx="0" cy="0" r="2.4" fill="#059669" />
     </g>
   </g>
 </svg>

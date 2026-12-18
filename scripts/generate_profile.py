@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Generate dual-theme GitHub profile analytics SVGs.
+"""Generate dual-theme GitHub profile analytics SVGs for Poorandy.
 
-Zero third-party dependencies (Python 3.10+ standard library only).
-Reads GitHub GraphQL contribution metrics via PROFILE_TOKEN / GITHUB_TOKEN
-(or `gh` CLI locally).
+Uses Python 3.10+ standard library only. Fetches GitHub GraphQL contribution
+metrics via PROFILE_TOKEN / GITHUB_TOKEN (or `gh` CLI locally).
 """
 
 from __future__ import annotations
@@ -18,8 +17,6 @@ from collections import defaultdict
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "Poorandy")
-MAX_TOP_REPOS = 5
-
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 
@@ -41,107 +38,51 @@ query($login: String!) {
           }
         }
       }
-      commitContributionsByRepository(maxRepositories: 20) {
-        repository {
-          nameWithOwner
-          isPrivate
-          primaryLanguage { name }
-        }
-        contributions { totalCount }
-      }
-      pullRequestContributionsByRepository(maxRepositories: 20) {
-        repository {
-          nameWithOwner
-          isPrivate
-          primaryLanguage { name }
-        }
-        contributions { totalCount }
-      }
     }
   }
 }
 """
 
-LANG_COLORS_DARK = {
-    "Python": "#7aa2f7",
-    "Rust": "#f7768e",
-    "Go": "#7dcfff",
-    "TypeScript": "#9ece6a",
-    "JavaScript": "#e0af68",
-    "Shell": "#bb9af7",
-    "HTML": "#ff9e64",
-}
-
-LANG_COLORS_LIGHT = {
-    "Python": "#4f46e5",
-    "Rust": "#e11d48",
-    "Go": "#0284c7",
-    "TypeScript": "#16a34a",
-    "JavaScript": "#d97706",
-    "Shell": "#7c3aed",
-    "HTML": "#ea580c",
-}
-
 THEMES = {
     "dark": {
-        "bg": "#131624",
-        "border": "#292e42",
-        "divider": "#22273d",
-        "title": "#bb9af7",
-        "ink": "#e2e8ff",
-        "body": "#c0caf5",
-        "muted": "#7982a9",
-        "chip_bg": "#1b2034",
-        "chip_border": "#2c3350",
-        "track": "#1e2338",
-        "grid": "#262c44",
-        "curve_start": "#bb9af7",
-        "curve_mid": "#7aa2f7",
-        "curve_end": "#7dcfff",
-        "area_top": "#bb9af7",
-        "area_top_op": "0.26",
-        "area_bot": "#7aa2f7",
-        "area_bot_op": "0.0",
-        "point_fill": "#131624",
-        "peak_ring": "#7dcfff",
-        "bar_start": "#bb9af7",
-        "bar_end": "#7aa2f7",
-        "mix_commits": "#7aa2f7",
-        "mix_prs": "#bb9af7",
-        "mix_reviews": "#7dcfff",
-        "mix_issues": "#9ece6a",
-        "lang_colors": LANG_COLORS_DARK,
-        "default_lang": "#8994bd",
+        "bg": "#0f151d",
+        "border": "#212c3a",
+        "divider": "#1b2532",
+        "tile_bg": "#131c26",
+        "tile_border": "#223042",
+        "title": "#34d399",
+        "ink": "#f1f5f9",
+        "body": "#cbd5e1",
+        "muted": "#64748b",
+        "grid": "#1e293b",
+        "bar_dim": "#1e3a3a",
+        "bar_mid": "#10b981",
+        "bar_peak_top": "#34d399",
+        "bar_peak_bot": "#0891b2",
+        "accent_a": "#34d399",
+        "accent_b": "#22d3ee",
+        "accent_c": "#f59e0b",
+        "accent_d": "#60a5fa",
     },
     "light": {
-        "bg": "#f8f9fe",
-        "border": "#dfe3f0",
-        "divider": "#e5e9f5",
-        "title": "#6d28d9",
-        "ink": "#1e2030",
+        "bg": "#f8fafc",
+        "border": "#e2e8f0",
+        "divider": "#e2e8f0",
+        "tile_bg": "#ffffff",
+        "tile_border": "#e2e8f0",
+        "title": "#059669",
+        "ink": "#0f172a",
         "body": "#334155",
         "muted": "#64748b",
-        "chip_bg": "#ffffff",
-        "chip_border": "#dfe3f0",
-        "track": "#e8ecf8",
-        "grid": "#e2e7f4",
-        "curve_start": "#7c3aed",
-        "curve_mid": "#4f46e5",
-        "curve_end": "#0284c7",
-        "area_top": "#7c3aed",
-        "area_top_op": "0.18",
-        "area_bot": "#4f46e5",
-        "area_bot_op": "0.0",
-        "point_fill": "#ffffff",
-        "peak_ring": "#0284c7",
-        "bar_start": "#7c3aed",
-        "bar_end": "#4f46e5",
-        "mix_commits": "#4f46e5",
-        "mix_prs": "#7c3aed",
-        "mix_reviews": "#0284c7",
-        "mix_issues": "#16a34a",
-        "lang_colors": LANG_COLORS_LIGHT,
-        "default_lang": "#64748b",
+        "grid": "#e2e8f0",
+        "bar_dim": "#cbd5e1",
+        "bar_mid": "#10b981",
+        "bar_peak_top": "#059669",
+        "bar_peak_bot": "#0891b2",
+        "accent_a": "#059669",
+        "accent_b": "#0891b2",
+        "accent_c": "#d97706",
+        "accent_d": "#2563eb",
     },
 }
 
@@ -179,7 +120,7 @@ def fetch_github_data(username: str) -> dict:
 
 def prepare_analytics(collection: dict) -> dict:
     cal = collection["contributionCalendar"]
-    total_contributions = cal["totalContributions"]
+    total = cal["totalContributions"]
 
     days = [
         day
@@ -187,107 +128,37 @@ def prepare_analytics(collection: dict) -> dict:
         for day in week["contributionDays"]
     ]
     active_days = sum(1 for d in days if d["contributionCount"] > 0)
+    longest_streak = 0
+    cur_streak = 0
+    for d in days:
+        if d["contributionCount"] > 0:
+            cur_streak += 1
+            longest_streak = max(longest_streak, cur_streak)
+        else:
+            cur_streak = 0
 
     monthly_totals: dict[str, int] = defaultdict(int)
     for d in days:
-        ym = d["date"][:7]
-        monthly_totals[ym] += d["contributionCount"]
+        monthly_totals[d["date"][:7]] += d["contributionCount"]
 
-    sorted_months = sorted(monthly_totals.keys())
-    if len(sorted_months) > 12:
-        sorted_months = sorted_months[-12:]
-
+    sorted_months = sorted(monthly_totals.keys())[-12:]
     months = []
     for ym in sorted_months:
         year, month = map(int, ym.split("-"))
-        label = dt.date(year, month, 1).strftime("%b")
         months.append({
             "ym": ym,
-            "label": label,
+            "label": dt.date(year, month, 1).strftime("%b"),
             "count": monthly_totals[ym],
         })
 
-    repo_map: dict[str, dict] = {}
-    for entry in collection.get("commitContributionsByRepository", []):
-        repo = entry["repository"]
-        if repo.get("isPrivate"):
-            continue
-        name = repo["nameWithOwner"]
-        lang = (repo.get("primaryLanguage") or {}).get("name") or "Other"
-        item = repo_map.setdefault(name, {"name": name, "lang": lang, "commits": 0, "prs": 0})
-        item["commits"] += entry["contributions"]["totalCount"]
-
-    for entry in collection.get("pullRequestContributionsByRepository", []):
-        repo = entry["repository"]
-        if repo.get("isPrivate"):
-            continue
-        name = repo["nameWithOwner"]
-        lang = (repo.get("primaryLanguage") or {}).get("name") or "Other"
-        item = repo_map.setdefault(name, {"name": name, "lang": lang, "commits": 0, "prs": 0})
-        item["prs"] += entry["contributions"]["totalCount"]
-
-    top_repos = sorted(
-        repo_map.values(),
-        key=lambda r: (r["commits"] + r["prs"], r["prs"], r["commits"]),
-        reverse=True,
-    )[:MAX_TOP_REPOS]
-
+    avg_per_active = round(total / active_days, 1) if active_days else 0.0
     return {
-        "total_contributions": total_contributions,
+        "total": total,
         "active_days": active_days,
-        "commits": collection["totalCommitContributions"],
-        "prs": collection["totalPullRequestContributions"],
-        "reviews": collection["totalPullRequestReviewContributions"],
-        "issues": collection["totalIssueContributions"],
+        "longest_streak": longest_streak,
+        "avg_per_active": avg_per_active,
         "months": months,
-        "top_repos": top_repos,
     }
-
-
-def smooth_curve_path(points: list[tuple[float, float]]) -> str:
-    """Create a smooth monotonic-clamped cubic Bezier SVG path through points."""
-    if not points:
-        return ""
-    if len(points) == 1:
-        x, y = points[0]
-        return f"M {x:.1f} {y:.1f}"
-
-    n = len(points)
-    dx = [points[i + 1][0] - points[i][0] for i in range(n - 1)]
-    dy = [points[i + 1][1] - points[i][1] for i in range(n - 1)]
-    sec = [dy[i] / dx[i] if dx[i] else 0.0 for i in range(n - 1)]
-
-    m = [0.0] * n
-    m[0] = sec[0]
-    m[-1] = sec[-1]
-    for i in range(1, n - 1):
-        if sec[i - 1] * sec[i] <= 0:
-            m[i] = 0.0
-        else:
-            m[i] = (sec[i - 1] + sec[i]) / 2.0
-
-    for i in range(n - 1):
-        if sec[i] == 0:
-            m[i] = 0.0
-            m[i + 1] = 0.0
-        else:
-            a = m[i] / sec[i]
-            b = m[i + 1] / sec[i]
-            s = (a * a + b * b) ** 0.5
-            if s > 3.0:
-                t = 3.0 / s
-                m[i] = t * a * sec[i]
-                m[i + 1] = t * b * sec[i]
-
-    cmds = [f"M {points[0][0]:.1f} {points[0][1]:.1f}"]
-    for i in range(n - 1):
-        x0, y0 = points[i]
-        x1, y1 = points[i + 1]
-        h = dx[i] / 3.0
-        c1x, c1y = x0 + h, y0 + m[i] * h
-        c2x, c2y = x1 - h, y1 - m[i + 1] * h
-        cmds.append(f"C {c1x:.1f} {c1y:.1f}, {c2x:.1f} {c2y:.1f}, {x1:.1f} {y1:.1f}")
-    return " ".join(cmds)
 
 
 def nice_ceil(value: int) -> int:
@@ -299,162 +170,91 @@ def nice_ceil(value: int) -> int:
     return ((value + 99) // 100) * 100
 
 
-def format_repo_label(name: str, username: str, max_len: int = 24) -> str:
-    prefix = f"{username}/"
-    display = name[len(prefix):] if name.lower().startswith(prefix.lower()) else name
-    if len(display) <= max_len:
-        return display
-    return display[: max_len - 1] + "…"
-
-
 def render_analytics_svg(stats: dict, theme_name: str) -> str:
     t = THEMES[theme_name]
     months = stats["months"]
     max_raw = max((m["count"] for m in months), default=1)
     y_max = nice_ceil(max_raw)
+    y_mid = y_max // 2
     peak_idx = max(range(len(months)), key=lambda i: months[i]["count"])
-    peak_month = months[peak_idx]
+    peak = months[peak_idx]
 
-    plot_left = 54.0
-    plot_right = 486.0
-    plot_top = 100.0
-    plot_bottom = 172.0
+    # Left panel bar chart: x=54..544, y=82..196
+    plot_left = 56.0
+    plot_right = 544.0
+    plot_top = 86.0
+    plot_bottom = 196.0
     plot_h = plot_bottom - plot_top
 
-    n_pts = len(months)
-    step_x = (plot_right - plot_left) / max(n_pts - 1, 1)
-    points = []
+    n = len(months)
+    slot_w = (plot_right - plot_left) / max(n, 1)
+    bar_w = min(24.0, slot_w * 0.58)
+
+    bar_parts = []
     for i, m in enumerate(months):
-        x = plot_left + i * step_x
-        y = plot_bottom - (m["count"] / y_max) * plot_h
-        points.append((x, y))
+        cx = plot_left + (i + 0.5) * slot_w
+        bx = cx - bar_w / 2.0
+        ratio = m["count"] / y_max if y_max else 0.0
+        bh = max(ratio * plot_h, 3.0 if m["count"] > 0 else 2.0)
+        by = plot_bottom - bh
 
-    line_d = smooth_curve_path(points)
-    area_d = f"{line_d} L {points[-1][0]:.1f} {plot_bottom:.1f} L {points[0][0]:.1f} {plot_bottom:.1f} Z"
-
-    month_svg_parts = []
-    for i, (m, (x, y)) in enumerate(zip(months, points)):
         is_peak = i == peak_idx and m["count"] > 0
-        label_fill = t["ink"] if is_peak else t["muted"]
-        label_weight = "600" if is_peak else "500"
-        month_svg_parts.append(
-            f'    <text x="{x:.1f}" y="189" text-anchor="middle" class="sans" font-size="10" font-weight="{label_weight}" fill="{label_fill}">{html.escape(m["label"])}</text>'
+        if is_peak:
+            fill = "url(#peakBar)"
+            label_fill = t["ink"]
+            label_weight = "600"
+        elif m["count"] > 0:
+            fill = "url(#stdBar)"
+            label_fill = t["muted"]
+            label_weight = "500"
+        else:
+            fill = t["bar_dim"]
+            label_fill = t["muted"]
+            label_weight = "500"
+
+        bar_parts.append(
+            f'    <rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="4" fill="{fill}" />'
         )
         if is_peak:
-            month_svg_parts.append(
-                f'    <circle cx="{x:.1f}" cy="{y:.1f}" r="7.5" fill="{t["peak_ring"]}" fill-opacity="0.18" />'
+            bar_parts.append(
+                f'    <text x="{cx:.1f}" y="{by - 6:.1f}" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="{t["title"]}">{m["count"]:,}</text>'
             )
-            month_svg_parts.append(
-                f'    <circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="{t["point_fill"]}" stroke="{t["peak_ring"]}" stroke-width="2" />'
-            )
-        else:
-            month_svg_parts.append(
-                f'    <circle cx="{x:.1f}" cy="{y:.1f}" r="2.4" fill="{t["point_fill"]}" stroke="{t["curve_mid"]}" stroke-width="1.5" />'
-            )
+        bar_parts.append(
+            f'    <text x="{cx:.1f}" y="214" text-anchor="middle" class="mono" font-size="9.5" font-weight="{label_weight}" fill="{label_fill}">{html.escape(m["label"])}</text>'
+        )
 
-    mix_items = [
-        ("Commits", stats["commits"], t["mix_commits"]),
-        ("PRs", stats["prs"], t["mix_prs"]),
-        ("Reviews", stats["reviews"], t["mix_reviews"]),
-        ("Issues", stats["issues"], t["mix_issues"]),
+    # Right panel: 2x2 metric tiles (x=576..816)
+    tiles = [
+        ("TOTAL", f'{stats["total"]:,}', "contributions", t["accent_a"], 576, 80),
+        ("ACTIVE", f'{stats["active_days"]}', "days / 365", t["accent_b"], 700, 80),
+        ("PEAK", f'{peak["count"]:,}', f'in {peak["label"]}', t["accent_c"], 576, 152),
+        ("PACE", f'{stats["avg_per_active"]:.1f}', "per active day", t["accent_d"], 700, 152),
     ]
-    mix_sum = sum(v for _, v, _ in mix_items)
-    mix_denom = mix_sum or 1
-    bar_x = 24.0
-    bar_w = 464.0
-    gap = 2.0
-    non_zero = sum(1 for _, v, _ in mix_items if v > 0)
-    usable_w = bar_w - gap * max(non_zero - 1, 0)
-
-    seg_rects = []
-    cur_x = bar_x
-    for _, val, color in mix_items:
-        if val <= 0:
-            continue
-        w = max((val / mix_denom) * usable_w, 4.0)
-        seg_rects.append(
-            f'      <rect x="{cur_x:.1f}" y="227" width="{w:.1f}" height="7" fill="{color}" />'
-        )
-        cur_x += w + gap
-
-    legend_positions = [24, 144, 242, 362]
-    legend_parts = []
-    for (label, val, color), lx in zip(mix_items, legend_positions):
-        legend_parts.append(
-            f'    <circle cx="{lx + 4}" cy="249.5" r="3.2" fill="{color}" />\n'
-            f'    <text x="{lx + 13}" y="253" class="sans" font-size="11.5" fill="{t["muted"]}">{label} '
-            f'<tspan font-weight="600" fill="{t["ink"]}">{val:,}</tspan></text>'
+    tile_parts = []
+    for label, val, sub, accent, tx, ty in tiles:
+        tile_parts.append(
+            f'    <g transform="translate({tx}, {ty})">\n'
+            f'      <rect x="0" y="0" width="116" height="62" rx="9" fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1" />\n'
+            f'      <circle cx="13" cy="15" r="2.6" fill="{accent}" />\n'
+            f'      <text x="21" y="18.2" class="mono" font-size="9" font-weight="600" fill="{t["muted"]}" letter-spacing="0.7">{label}</text>\n'
+            f'      <text x="12" y="41" class="sans" font-size="19" font-weight="700" fill="{t["ink"]}">{html.escape(val)}</text>\n'
+            f'      <text x="12" y="54" class="sans" font-size="9.8" fill="{t["muted"]}">{html.escape(sub)}</text>\n'
+            f'    </g>'
         )
 
-    repos = stats["top_repos"]
-    max_repo_score = max((r["commits"] + r["prs"] for r in repos), default=1)
-    repo_parts = []
-    if repos:
-        for idx, repo in enumerate(repos):
-            ry = 98 + idx * 33
-            score = repo["commits"] + repo["prs"]
-            lang_color = t["lang_colors"].get(repo["lang"], t["default_lang"])
-            fill_w = max((score / max_repo_score) * 284.0, 8.0)
-            short_name = html.escape(format_repo_label(repo["name"], USERNAME))
-
-            if repo["prs"] > 0 and repo["commits"] > 0:
-                metric = f'{repo["commits"]}c · {repo["prs"]}pr'
-            elif repo["commits"] > 0:
-                metric = f'{repo["commits"]}c'
-            else:
-                metric = f'{repo["prs"]}pr'
-
-            repo_parts.append(
-                f'    <g transform="translate(532, {ry})">\n'
-                f'      <circle cx="4" cy="6" r="3.2" fill="{lang_color}" />\n'
-                f'      <text x="14" y="10" class="sans" font-size="11.8" font-weight="500" fill="{t["body"]}">{short_name}</text>\n'
-                f'      <text x="284" y="10" text-anchor="end" class="mono" font-size="10.5" fill="{t["muted"]}">{html.escape(metric)}</text>\n'
-                f'      <rect x="0" y="17" width="284" height="4.5" rx="2.25" fill="{t["track"]}" />\n'
-                f'      <rect x="0" y="17" width="{fill_w:.1f}" height="4.5" rx="2.25" fill="url(#repoBar)" />\n'
-                f'    </g>'
-            )
-    else:
-        repo_parts.append(
-            f'    <text x="674" y="168" text-anchor="middle" class="sans" font-size="11.5" fill="{t["muted"]}">No public repo activity in window</text>'
-        )
-
-    total_str = f'{stats["total_contributions"]:,}'
-    active_str = f'{stats["active_days"]}'
-    peak_str = f'Peak: {peak_month["count"]:,} ({peak_month["label"]})'
-    y_mid = y_max // 2
-
-    chip2_text = f"{active_str} active days"
-    chip2_w = 24 + len(chip2_text) * 5.7 + 10
-    chip2_x = 816 - chip2_w
-
-    chip1_text = f"{total_str} contributions"
-    chip1_w = 24 + len(chip1_text) * 5.7 + 10
-    chip1_x = chip2_x - 8 - chip1_w
-
-    return f"""<svg width="840" height="278" viewBox="0 0 840 278" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-  <title id="title">Contribution Analytics — {html.escape(USERNAME)}</title>
-  <desc id="desc">Past 12 months GitHub contribution curve ({total_str} total contributions across {active_str} active days), public activity breakdown, and top contributed repositories.</desc>
+    return f"""<svg width="840" height="238" viewBox="0 0 840 238" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Contribution Cadence — {html.escape(USERNAME)}</title>
+  <desc id="desc">Past 12 months GitHub contribution bar chart ({stats["total"]:,} total contributions across {stats["active_days"]} active days).</desc>
 
   <defs>
-    <linearGradient id="curveGrad" x1="54" y1="0" x2="486" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{t["curve_start"]}" />
-      <stop offset="55%" stop-color="{t["curve_mid"]}" />
-      <stop offset="100%" stop-color="{t["curve_end"]}" />
+    <linearGradient id="peakBar" x1="0" y1="86" x2="0" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t["bar_peak_top"]}" />
+      <stop offset="100%" stop-color="{t["bar_peak_bot"]}" />
     </linearGradient>
-
-    <linearGradient id="areaGrad" x1="0" y1="100" x2="0" y2="172" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{t["area_top"]}" stop-opacity="{t["area_top_op"]}" />
-      <stop offset="100%" stop-color="{t["area_bot"]}" stop-opacity="{t["area_bot_op"]}" />
+    <linearGradient id="stdBar" x1="0" y1="86" x2="0" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t["bar_mid"]}" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="{t["bar_peak_bot"]}" stop-opacity="0.32" />
     </linearGradient>
-
-    <linearGradient id="repoBar" x1="0" y1="0" x2="284" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{t["bar_start"]}" />
-      <stop offset="100%" stop-color="{t["bar_end"]}" />
-    </linearGradient>
-
-    <clipPath id="mixBarClip">
-      <rect x="24" y="227" width="464" height="7" rx="3.5" />
-    </clipPath>
   </defs>
 
   <style>
@@ -462,74 +262,40 @@ def render_analytics_svg(stats: dict, theme_name: str) -> str:
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Ubuntu, "Helvetica Neue", sans-serif;
     }}
     .mono {{
-      font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }}
   </style>
 
-  <!-- Outer card frame -->
-  <rect x="0.5" y="0.5" width="839" height="277" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />
+  <!-- Outer card -->
+  <rect x="0.5" y="0.5" width="839" height="237" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />
 
-  <!-- Header bar -->
-  <text x="24" y="37" class="sans" font-size="17.5" font-weight="600" fill="{t["title"]}">Contribution Analytics<tspan dx="10" font-size="12" font-weight="400" fill="{t["muted"]}">· Past 12 Months</tspan></text>
+  <!-- Header -->
+  <text x="24" y="34" class="sans" font-size="16.5" font-weight="600" fill="{t["title"]}">Activity Overview<tspan dx="10" font-size="11.5" font-weight="400" fill="{t["muted"]}">· Past 12 Months</tspan></text>
+  <text x="816" y="34" text-anchor="end" class="mono" font-size="10.5" fill="{t["muted"]}">Longest streak: {stats["longest_streak"]}d</text>
+  <rect x="24" y="48" width="792" height="1" fill="{t["divider"]}" />
 
-  <!-- KPI Chips -->
+  <!-- Left panel: Monthly bar chart -->
   <g>
-    <rect x="{chip1_x:.1f}" y="20" width="{chip1_w:.1f}" height="24" rx="12" fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1" />
-    <circle cx="{chip1_x + 12:.1f}" cy="32" r="3" fill="{t["title"]}" />
-    <text x="{chip1_x + 21:.1f}" y="35.8" class="sans" font-size="11.5" fill="{t["muted"]}"><tspan font-weight="600" fill="{t["ink"]}">{total_str}</tspan> contributions</text>
+    <text x="24" y="68" class="mono" font-size="9.5" font-weight="600" fill="{t["muted"]}" letter-spacing="0.9">MONTHLY CONTRIBUTIONS</text>
 
-    <rect x="{chip2_x:.1f}" y="20" width="{chip2_w:.1f}" height="24" rx="12" fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1" />
-    <circle cx="{chip2_x + 12:.1f}" cy="32" r="3" fill="{t["peak_ring"]}" />
-    <text x="{chip2_x + 21:.1f}" y="35.8" class="sans" font-size="11.5" fill="{t["muted"]}"><tspan font-weight="600" fill="{t["ink"]}">{active_str}</tspan> active days</text>
+    <line x1="56" y1="86" x2="544" y2="86" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="3 4" />
+    <line x1="56" y1="141" x2="544" y2="141" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="3 4" />
+    <line x1="56" y1="196" x2="544" y2="196" stroke="{t["divider"]}" stroke-width="1" />
+
+    <text x="48" y="89.5" text-anchor="end" class="mono" font-size="9.5" fill="{t["muted"]}">{y_max}</text>
+    <text x="48" y="144.5" text-anchor="end" class="mono" font-size="9.5" fill="{t["muted"]}">{y_mid}</text>
+    <text x="48" y="199" text-anchor="end" class="mono" font-size="9.5" fill="{t["muted"]}">0</text>
+
+{chr(10).join(bar_parts)}
   </g>
 
-  <!-- Header separator -->
-  <rect x="24" y="57" width="792" height="1" fill="{t["divider"]}" />
+  <!-- Vertical separator -->
+  <rect x="560" y="62" width="1" height="154" fill="{t["divider"]}" />
 
-  <!-- Left panel: Monthly contribution area chart -->
+  <!-- Right panel: 2x2 KPI tiles -->
   <g>
-    <text x="24" y="80" class="sans" font-size="10.2" font-weight="600" fill="{t["muted"]}" letter-spacing="0.9">MONTHLY CADENCE</text>
-    <text x="488" y="80" text-anchor="end" class="mono" font-size="10.5" fill="{t["muted"]}">{html.escape(peak_str)}</text>
-
-    <!-- Horizontal gridlines & Y-axis ticks -->
-    <line x1="54" y1="100" x2="486" y2="100" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="3 4" />
-    <line x1="54" y1="136" x2="486" y2="136" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="3 4" />
-    <line x1="54" y1="172" x2="486" y2="172" stroke="{t["divider"]}" stroke-width="1" />
-
-    <text x="46" y="103.5" text-anchor="end" class="mono" font-size="9.5" fill="{t["muted"]}">{y_max}</text>
-    <text x="46" y="139.5" text-anchor="end" class="mono" font-size="9.5" fill="{t["muted"]}">{y_mid}</text>
-    <text x="46" y="175" text-anchor="end" class="mono" font-size="9.5" fill="{t["muted"]}">0</text>
-
-    <!-- Area & Smooth Curve -->
-    <path d="{area_d}" fill="url(#areaGrad)" />
-    <path d="{line_d}" stroke="url(#curveGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-
-    <!-- Points & Month Labels -->
-{chr(10).join(month_svg_parts)}
-  </g>
-
-  <!-- Left bottom: Public activity breakdown -->
-  <g>
-    <text x="24" y="216" class="sans" font-size="10.2" font-weight="600" fill="{t["muted"]}" letter-spacing="0.9">PUBLIC ACTIVITY MIX</text>
-    <text x="488" y="216" text-anchor="end" class="mono" font-size="10.5" fill="{t["muted"]}">{mix_sum:,} events</text>
-
-    <rect x="24" y="227" width="464" height="7" rx="3.5" fill="{t["track"]}" />
-    <g clip-path="url(#mixBarClip)">
-{chr(10).join(seg_rects)}
-    </g>
-
-{chr(10).join(legend_parts)}
-  </g>
-
-  <!-- Vertical column separator -->
-  <rect x="510" y="72" width="1" height="186" fill="{t["divider"]}" />
-
-  <!-- Right panel: Top active repositories -->
-  <g>
-    <text x="532" y="80" class="sans" font-size="10.2" font-weight="600" fill="{t["muted"]}" letter-spacing="0.9">TOP ACTIVE REPOS</text>
-    <text x="816" y="80" text-anchor="end" class="mono" font-size="10" fill="{t["muted"]}">COMMITS · PRS</text>
-
-{chr(10).join(repo_parts)}
+    <text x="576" y="68" class="mono" font-size="9.5" font-weight="600" fill="{t["muted"]}" letter-spacing="0.9">SUMMARY</text>
+{chr(10).join(tile_parts)}
   </g>
 </svg>
 """
@@ -537,7 +303,6 @@ def render_analytics_svg(stats: dict, theme_name: str) -> str:
 
 def main() -> int:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-
     print(f"Fetching GitHub GraphQL contributions for {USERNAME}...")
     collection = fetch_github_data(USERNAME)
     stats = prepare_analytics(collection)
@@ -547,7 +312,6 @@ def main() -> int:
         out_path = ASSETS_DIR / f"analytics-{theme_name}.svg"
         out_path.write_text(svg, encoding="utf-8")
         print(f"Wrote {out_path.relative_to(ROOT)}")
-
     return 0
 
 
